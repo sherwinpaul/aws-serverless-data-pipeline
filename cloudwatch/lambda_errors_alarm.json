@@ -1,0 +1,36 @@
+{
+  "AlarmName": "taxi-validation-lambda-errors",
+  "AlarmDescription": "Triggers when the taxi data validation Lambda function encounters errors. This ensures immediate notification of data quality issues in the pipeline.",
+  "ActionsEnabled": true,
+  "AlarmActions": [
+    "arn:aws:sns:us-east-2:YOUR_ACCOUNT_ID:taxi-validation-alerts"
+  ],
+  "OKActions": [
+    "arn:aws:sns:us-east-2:YOUR_ACCOUNT_ID:taxi-validation-alerts"
+  ],
+  "MetricName": "Errors",
+  "Namespace": "AWS/Lambda",
+  "Statistic": "Sum",
+  "Dimensions": [
+    {
+      "Name": "FunctionName",
+      "Value": "taxi-data-validator"
+    }
+  ],
+  "Period": 60,
+  "EvaluationPeriods": 1,
+  "DatapointsToAlarm": 1,
+  "Threshold": 1,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "TreatMissingData": "notBreaching",
+  "Tags": [
+    {
+      "Key": "Project",
+      "Value": "TaxiDataPipeline"
+    },
+    {
+      "Key": "Environment",
+      "Value": "Production"
+    }
+  ]
+}

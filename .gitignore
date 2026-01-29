@@ -1,0 +1,76 @@
+# =============================================================================
+# AWS Serverless Data Pipeline - .gitignore
+# =============================================================================
+
+# AWS Credentials (NEVER commit these)
+.aws/
+credentials
+*.pem
+*.key
+aws-credentials*
+
+# Environment files
+.env
+.env.*
+*.env
+.envrc
+
+# Data files (too large for git)
+*.parquet
+*.csv
+*.json.gz
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+
+# Lambda deployment packages
+*.zip
+package/
+lambda_package/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# OS files
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+
+# Terraform (if used)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
+
+# CloudFormation
+packaged-template.yaml
+
+# Logs
+*.log
+logs/
+
+# Test files
+test.txt
+test*.txt
+
+# Temporary files
+tmp/
+temp/
+*.tmp
